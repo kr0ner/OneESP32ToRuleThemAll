@@ -129,14 +129,15 @@ flowchart LR
     core --> txx[txx_base.yaml<br>Common TXX Base]
 
     wxx --> wpl_base[wpl_base.yaml<br>Common WPL Base]
+    wxx --> wpla5base[wpl_a_base.yaml<br>Common WPL-A Base]
 
     wpl_base --> wpl13([wpl13.yaml<br>Manifest])
     wpl_base --> wpl17([wpl17.yaml<br>Manifest])
     wpl_base --> wpl23([wpl23.yaml<br>Manifest])
     wpl_base --> wpl25([wpl25.yaml<br>Manifest])
     wpl_base --> wpei([wpe-i.yaml<br>Manifest])
+    wpl_base --> wpl10ac([wpl10ac.yaml<br>Manifest])
 
-    wpla5base[wpl_a_base.yaml<br>Common WPL-A Base]
     wpla5base --> wpla5([wpl_a_5.yaml<br>Manifest])
     wpla5base --> wpla7([wpl_a_7.yaml<br>Manifest])
 
@@ -154,6 +155,7 @@ flowchart LR
     style wpl23 stroke-width:2px
     style wpl25 stroke-width:2px
     style wpei stroke-width:2px
+    style wpl10ac stroke-width:2px
     style wpla5base stroke-width:2px
     style wpla5 stroke-width:2px
     style wpla7 stroke-width:2px

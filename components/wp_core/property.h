@@ -102,12 +102,24 @@ struct Property : public oe32trta::detail::Property {
 // 1b. CROSS-FAMILY SHARED PROPERTIES (TTF and WPL families)
 // =======================================================================
 #if defined(TTF_07_C) || defined(WPL_13) || defined(WPL_17) || defined(WPL_23) || defined(WPE_I) || \
-    defined(WPL_A_5) || defined(WPL_A_7) || defined(WPL_25)
+    defined(WPL_A_5) || defined(WPL_A_7) || defined(WPL_25) || defined(WPL_10AC)
     PROPERTY(PUFFERISTTEMP, 0x0078, Type::et_dec_val);
     PROPERTY(PUFFERSOLLTEMP, 0x01d5, Type::et_dec_val);
     PROPERTY(ANLAGENFROST, 0x0a00, Type::et_dec_val);
     PROPERTY(WW_ECO_TEMP, 0x0a06, Type::et_dec_val);
     PROPERTY(MAXVORLAUFTEMP, 0x01e8, Type::et_dec_val);
+#endif
+
+#if defined(WPL_10AC)
+    // Observed on a WPL 10 AC (issue #388, Manager 0x480 / Heizmodul 0x539).
+    // The unit has no ventilation unit, hence no LUEFT_* / ABLUFT properties.
+    // Shared WPL ids (RUECKLAUFTEMP, MAXRUECKLAUFTEMP, BIVALENZTEMPERATUR_HZG,
+    // VORLAUFTEMP, DRUCK_*, VERDAMPFERTEMP, the 0x4f4x temperature/heating
+    // circuit values, etc.) are defined in the shared WPL block above -
+    // only ids not present there are declared here:
+    // The A/C unit reports its own status word at 0x02e2 (same id as the WPL13
+    // WAERMEPUMPEN_STATUS but served by the Manager).
+    PROPERTY(WAERMEPUMPEN_STATUS, 0x02e2);
 #endif
 
 #if defined(TTF_07_C) || defined(WPL_23)
@@ -303,7 +315,7 @@ struct Property : public oe32trta::detail::Property {
 // 7. WPL VARIANTS
 // =======================================================================
 #if defined(WPL_13) || defined(WPL_17) || defined(WPL_23) || defined(WPE_I) || defined(WPL_A_5) || defined(WPL_A_7) || \
-    defined(WPL_25)
+    defined(WPL_25) || defined(WPL_10AC)
     PROPERTY(RUECKLAUFTEMP, 0x0016, Type::et_dec_val);
     PROPERTY(MAXRUECKLAUFTEMP, 0x0028, Type::et_dec_val);
     PROPERTY(BIVALENZTEMPERATUR_HZG, 0x01ac, Type::et_dec_val);
@@ -371,7 +383,8 @@ struct Property : public oe32trta::detail::Property {
     PROPERTY(FROSTSCHUTZ, 0xfe07, Type::et_dec_val);
 #endif
 
-#if defined(WPL_13) || defined(WPL_17) || defined(WPE_I) || defined(WPL_A_5) || defined(WPL_A_7) || defined(WPL_25)
+#if defined(WPL_13) || defined(WPL_17) || defined(WPL_23) || defined(WPE_I) || defined(WPL_A_5) || defined(WPL_A_7) || \
+    defined(WPL_25) || defined(WPL_10AC)
     PROPERTY(VERDICHTER_STARTS_K, 0x4ef0);
     PROPERTY(VERDICHTER_STARTS, 0x4ef1);
     PROPERTY(ZEITINTERVALL, 0x4f4d, Type::et_dec_val);

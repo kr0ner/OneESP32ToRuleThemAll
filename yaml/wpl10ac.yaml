@@ -1,0 +1,67 @@
+#########################################
+#                                       #
+#   ESPHome                             #
+#                                       #
+#########################################
+# WPL 10 AC (split air/water heat pump, no ventilation unit).
+#
+# Based on the CAN logs from issue #388. The unit resembles a WPL13 in its
+# Betriebsart encoding (0x1..0x5) but reports its own 16-bit status word
+# WAERMEPUMPEN_STATUS (0x02e2) via the Manager, similar to the WPL-A series
+# BETRIEBS_STATUS decoding in wpl_a_base.yaml. The exact bit assignment of
+# this word has not been confirmed yet - it currently always reads 0x8000
+# (bit 15 set). Once more logs from different operating states are available
+# the decoding below can be verified and extended.
+esphome:
+  build_flags:
+    - "-DWPL_10AC"
+  on_boot:
+    - priority: -50
+      then:
+        - lambda: |-
+            // WPL10AC status word 0x02e2 served by the Manager. Bit assignment
+            // unconfirmed - expose it raw until panel-verified.
+            CallbackHandler::instance().addCallback(std::make_pair(CanNode::Manager,Property::kWAERMEPUMPEN_STATUS),[](const SimpleVariant& value){
+              id(WP_STATUS_RAW).publish_state(static_cast<std::uint16_t>(value));
+            });
+    - priority: -100
+      then:
+        - lambda: |-
+            queueRequest(CanNode::Manager, Property::kWAERMEPUMPEN_STATUS);
+
+#########################################
+#                                       #
+#   Global variables                    #
+#                                       #
+#########################################
+globals:
+  - id: heat_pump_variant
+    type: std::string
+    initial_value: '"WPL10AC"'
+
+#########################################
+#                                       #
+#   Status raw word (diagnostic)        #
+#                                       #
+#########################################
+sensor:
+  - platform: template
+    name: WP_STATUS_RAW
+    id: WP_STATUS_RAW
+    icon: "mdi:numeric"
+    accuracy_decimals: 0
+    update_interval: never
+
+#########################################
+#                                       #
+#   Packages                            #
+#                                       #
+#########################################
+
+packages:
+  wpl_base:                             !include { file: wpl_base.yaml }
+
+  # Config values seen in the logs that are not part of wxx_base yet.
+  # The sensor templates from wxx_base (VORLAUFTEMP, RUECKLAUFTEMP,
+  # temperatures, pressures, etc.) are inherited through
+  # wpl_base -> wxx_base.

@@ -40,7 +40,7 @@ SimpleVariant GetValueByType(const std::uint16_t value, const Type type) {
         case Type::et_bool:
             return (value == 0x0001) ? true : false;
         case Type::et_betriebsart: {
-#if defined(WPL_13)
+#if defined(WPL_13) || defined(WPL_10AC)
             // values need to be mapped from e.g. 0x1 to 0x0100
             const auto adjustedValue{value << 8U};
 #else
@@ -165,7 +165,7 @@ std::optional<uint16_t> GetRawByType(const SimpleVariant& value, Type type) {
             if (!result.has_value()) {
                 return std::nullopt;
             }
-#if defined(WPL_13)
+#if defined(WPL_13) || defined(WPL_10AC)
             return static_cast<uint16_t>(result.value() >> 8U);
 #else
             return result;
