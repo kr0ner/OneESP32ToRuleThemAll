@@ -6,8 +6,8 @@ defaults:
 
 select:
   - platform: template
-    name: ${property}
-    id: ${property}
+    name: ${property}${name_suffix}
+    id: ${property}${name_suffix}
     options: ${options}
     initial_option: "${initial_option}"
     optimistic: true
@@ -25,14 +25,14 @@ select:
             condition:
               lambda: |-
                 #if defined(ANALYTICS)
-                  return getWhitelistedEntities().contains(id(${property}));
+                  return getWhitelistedEntities().contains(id(${property}${name_suffix}));
                 #else
                   return false;
                 #endif
             then:
               - script.execute:
                   id: mqtt_push_event
-                  suffix: ${property}
+                  suffix: ${property}${name_suffix}
                   payload: !lambda 'return x.c_str();'
 
 esphome:
@@ -43,15 +43,15 @@ esphome:
             CallbackHandler::instance().addCallback({CanNode::${target}, Property::k${property}}, [](const SimpleVariant& value) {
               static_assert(holds_string<Property::k${property}.type>, "Only string-backed properties (et_betriebsart, et_passivkuehlung, et_err_nr, ...) are supported by wp_select.");
               const auto stringValue{value.get<std::string>()};
-              const auto index = id(${property}).index_of(stringValue);
-              if(index.has_value() && id(${property}).active_index() != index.value()) {
-                id(${property}).publish_state(stringValue);
+              const auto index = id(${property}${name_suffix}).index_of(stringValue);
+              if(index.has_value() && id(${property}${name_suffix}).active_index() != index.value()) {
+                id(${property}${name_suffix}).publish_state(stringValue);
               }
             });
 
             #if defined(ANALYTICS)
               if(${exposed}) {
-                getWhitelistedEntities().insert(id(${property}));
+                getWhitelistedEntities().insert(id(${property}${name_suffix}));
               }
             #endif
     - priority: -100.0
