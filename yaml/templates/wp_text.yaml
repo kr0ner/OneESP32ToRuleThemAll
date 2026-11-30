@@ -1,0 +1,40 @@
+defaults:
+  target: "Kessel"
+  icon: "mdi:blank"
+  update_interval: "never"
+  exposed: "true"
+
+text_sensor:
+  - platform: template
+    name: ${property}
+    id: ${property}
+    icon: ${icon}
+    update_interval: ${update_interval}
+    lambda: |-
+        queueRequest(CanNode::${target}, Property::k${property});
+        return {};
+
+esphome:
+  on_boot:
+    - priority: -50
+      then:
+        - lambda: |-
+            CallbackHandler::instance().addCallback({CanNode::${target},Property::k${property}},[](const SimpleVariant& value){
+                static_assert(holds_string<Property::k${property}.type>, "Only string-backed properties (et_betriebsart, et_passivkuehlung, et_err_nr, ...) are supported by wp_text.");
+                const auto stringValue{value.get<std::string>()};
+                auto property{id(${property})};
+                if(property->state != stringValue) {
+                  property->publish_state(stringValue);
+                }
+            });
+
+            #if defined(ANALYTICS)
+              if(${exposed}) {
+                getWhitelistedEntities().insert(id(${property}));
+              }
+            #endif
+    - priority: -100.0
+      then:
+        - delay: 250ms
+        - lambda: |-
+            queueRequest(CanNode::${target}, Property::k${property});

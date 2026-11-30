@@ -38,7 +38,7 @@ packages:
   VERSTELLTE_RAUMSOLLTEMP:           !include { file: templates/wp_temperature.yaml, vars: { property: "VERSTELLTE_RAUMSOLLTEMP"  , target: "HK1" }}
   VORLAUFSOLLTEMP:                   !include { file: templates/wp_temperature.yaml, vars: { property: "VORLAUFSOLLTEMP"          , target: "HK1" }}
 
-  FEHLERMELDUNG:                     !include { file: templates/wp_generic.yaml, vars: { property: "FEHLERMELDUNG"      , icon: "mdi:alert-circle" }}
+  FEHLERMELDUNG:                     !include { file: templates/wp_text.yaml, vars: { property: "FEHLERMELDUNG"      , icon: "mdi:alert-circle" }}
   RAUMFEUCHTE:                       !include { file: templates/wp_generic.yaml, vars: { property: "RAUMFEUCHTE"        , update_interval: $interval_very_slow, unit: "%", icon: "mdi:water-percent", target: "HK1", accuracy_decimals: "1" }}
 
   STEIGUNG_HK1:                      !include { file: templates/wp_number.yaml, vars: { property: "STEIGUNG_HK1"       , icon: "mdi:valve", target: "HK1", min: "0", max: "5.0", step: "0.01"}}
