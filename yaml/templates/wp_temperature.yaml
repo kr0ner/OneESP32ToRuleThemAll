@@ -4,6 +4,7 @@ defaults:
   writable: "false"
   name_suffix: ""
   unit: "°C"
+  device_class: "temperature"
   exposed: "true"
 
 sensor:
@@ -12,7 +13,7 @@ sensor:
     id: ${property}${name_suffix}
     unit_of_measurement: ${unit}
     icon: "mdi:thermometer-lines"
-    device_class: "temperature"
+    device_class: ${device_class}
     state_class: "measurement"
     accuracy_decimals: 1
     update_interval: ${update_interval}
