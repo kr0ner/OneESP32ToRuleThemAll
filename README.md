@@ -17,6 +17,8 @@ If you like it, help me code all night 😴
 
 You are highly encouraged to contribute your telemetry data! By opting in and providing your district, you can compare your local heat pump metrics with the wider community. This grants you access to a global Grafana dashboard and allows you to subscribe to the community's minimum, maximum, and average values via an MQTT topic (updated every 15 minutes).
 
+The community Grafana dashboard is available here: [oneesp32torulethemall.freeddns.org](https://oneesp32torulethemall.freeddns.org)
+
 ---
 
 ## Installation Guide
@@ -129,6 +131,7 @@ flowchart LR
     core --> txx[txx_base.yaml<br>Common TXX Base]
 
     wxx --> wpl_base[wpl_base.yaml<br>Common WPL Base]
+    wxx --> wpla5base[wpl_a_base.yaml<br>Common WPL-A Base]
 
     wpl_base --> wpl13([wpl13.yaml<br>Manifest])
     wpl_base --> wpl17([wpl17.yaml<br>Manifest])
@@ -136,7 +139,6 @@ flowchart LR
     wpl_base --> wpl25([wpl25.yaml<br>Manifest])
     wpl_base --> wpei([wpe-i.yaml<br>Manifest])
 
-    wpla5base[wpl_a_base.yaml<br>Common WPL-A Base]
     wpla5base --> wpla5([wpl_a_5.yaml<br>Manifest])
     wpla5base --> wpla7([wpl_a_7.yaml<br>Manifest])
 
