@@ -1,0 +1,13 @@
+Copyright (C) 2023-2026 Daniel Kroner (kr0ner)
+
+This project is licensed under the GNU Lesser General Public License v3.0
+(LGPL-3.0). See the LICENSE file for the full license text.
+
+Commercial Licensing:
+For original components solely authored by Daniel Kroner, alternative
+commercial licensing terms are available upon request: dkroner87@gmail.com
+
+Provenance & Attribution:
+Portions of the CAN bus protocol handling and core structure were originally
+derived from ha-stiebel-control by Bastian Stahmer (LGPL-3.0), based on
+earlier Elster protocol work by Jürg Müller.
