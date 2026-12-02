@@ -15,7 +15,7 @@ select:
     set_action:
       then:
         - lambda: |-
-            const auto id_val = Mapper::instance().${mapper_func_set}(x);
+            const auto id_val = Mapper::${mapper_func_set}(x);
             if(id_val.has_value()) {
               queueTransmission(CanNode::${target}, Property::k${property}, id_val.value());
             }

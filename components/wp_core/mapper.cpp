@@ -127,49 +127,49 @@ constexpr IdTextEntry kPassivkuehlungMap[] = {{0x0000, "Aus"},
 
 }  // namespace
 
-std::optional<std::string> Mapper::getError(const std::uint16_t id) const {
+std::optional<std::string> Mapper::getError(const std::uint16_t id) {
     const auto it = std::find_if(std::begin(kErrorMap), std::end(kErrorMap),
                                  [id](const IdTextEntry& entry) { return entry.id == id; });
     return (it != std::end(kErrorMap)) ? std::make_optional(it->text) : std::nullopt;
 }
 
-std::optional<std::uint16_t> Mapper::getErrorId(const std::string& error) const {
+std::optional<std::uint16_t> Mapper::getErrorId(const std::string& error) {
     const auto it = std::find_if(std::begin(kErrorMap), std::end(kErrorMap),
                                  [&error](const IdTextEntry& entry) { return error == entry.text; });
     return (it != std::end(kErrorMap)) ? std::make_optional(it->id) : std::nullopt;
 }
 
-std::optional<std::string> Mapper::getBetriebsart(const std::uint16_t id) const {
+std::optional<std::string> Mapper::getBetriebsart(const std::uint16_t id) {
     const auto it = std::find_if(std::begin(kBetriebsartMap), std::end(kBetriebsartMap),
                                  [id](const IdTextEntry& entry) { return entry.id == id; });
     return (it != std::end(kBetriebsartMap)) ? std::make_optional(it->text) : std::nullopt;
 }
 
-std::optional<std::uint16_t> Mapper::getBetriebsartId(const std::string& betriebsart) const {
+std::optional<std::uint16_t> Mapper::getBetriebsartId(const std::string& betriebsart) {
     const auto it = std::find_if(std::begin(kBetriebsartMap), std::end(kBetriebsartMap),
                                  [&betriebsart](const IdTextEntry& entry) { return betriebsart == entry.text; });
     return (it != std::end(kBetriebsartMap)) ? std::make_optional(it->id) : std::nullopt;
 }
 
-std::optional<std::string> Mapper::getKuehlmodus(const std::uint16_t id) const {
+std::optional<std::string> Mapper::getKuehlmodus(const std::uint16_t id) {
     const auto it = std::find_if(std::begin(kKuehlmodusMap), std::end(kKuehlmodusMap),
                                  [id](const IdTextEntry& entry) { return entry.id == id; });
     return (it != std::end(kKuehlmodusMap)) ? std::make_optional(it->text) : std::nullopt;
 }
 
-std::optional<std::uint16_t> Mapper::getKuehlmodusId(const std::string& kuehlmodus) const {
+std::optional<std::uint16_t> Mapper::getKuehlmodusId(const std::string& kuehlmodus) {
     const auto it = std::find_if(std::begin(kKuehlmodusMap), std::end(kKuehlmodusMap),
                                  [&kuehlmodus](const IdTextEntry& entry) { return kuehlmodus == entry.text; });
     return (it != std::end(kKuehlmodusMap)) ? std::make_optional(it->id) : std::nullopt;
 }
 
-std::optional<std::string> Mapper::getPassivkuehlung(const std::uint16_t id) const {
+std::optional<std::string> Mapper::getPassivkuehlung(const std::uint16_t id) {
     const auto it = std::find_if(std::begin(kPassivkuehlungMap), std::end(kPassivkuehlungMap),
                                  [id](const IdTextEntry& entry) { return entry.id == id; });
     return (it != std::end(kPassivkuehlungMap)) ? std::make_optional(it->text) : std::nullopt;
 }
 
-std::optional<std::uint16_t> Mapper::getPassivkuehlungId(const std::string& passivkuehlung) const {
+std::optional<std::uint16_t> Mapper::getPassivkuehlungId(const std::string& passivkuehlung) {
     const auto it = std::find_if(std::begin(kPassivkuehlungMap), std::end(kPassivkuehlungMap),
                                  [&passivkuehlung](const IdTextEntry& entry) { return passivkuehlung == entry.text; });
     return (it != std::end(kPassivkuehlungMap)) ? std::make_optional(it->id) : std::nullopt;

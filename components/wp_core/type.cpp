@@ -29,7 +29,7 @@ SimpleVariant GetValueByType(const std::uint16_t value, const Type type) {
 #else
             const auto adjustedValue{value};
 #endif
-            const auto result = Mapper::instance().getBetriebsart(adjustedValue);
+            const auto result = Mapper::getBetriebsart(adjustedValue);
             if (result.has_value()) {
                 return result.value();
             } else {
@@ -37,7 +37,7 @@ SimpleVariant GetValueByType(const std::uint16_t value, const Type type) {
             }
         }
         case Type::et_passivkuehlung: {
-            const auto result = Mapper::instance().getPassivkuehlung(value);
+            const auto result = Mapper::getPassivkuehlung(value);
             if (result.has_value()) {
                 return result.value();
             } else {
@@ -68,7 +68,7 @@ SimpleVariant GetValueByType(const std::uint16_t value, const Type type) {
             sprintf(buffer, "%d-%2.2d", ((value >> 8U) & 0xff), (value & 0xff));
             return std::string(buffer);
         case Type::et_err_nr: {
-            const auto result = Mapper::instance().getError(value);
+            const auto result = Mapper::getError(value);
             if (result.has_value()) {
                 return result.value();
             } else {
@@ -144,7 +144,7 @@ std::optional<uint16_t> GetRawByType(const SimpleVariant& value, Type type) {
                 return std::nullopt;
             }
             const auto& s = value.get<std::string>();
-            const auto result = Mapper::instance().getBetriebsartId(s);
+            const auto result = Mapper::getBetriebsartId(s);
             if (!result.has_value()) {
                 return std::nullopt;
             }
@@ -160,7 +160,7 @@ std::optional<uint16_t> GetRawByType(const SimpleVariant& value, Type type) {
                 return std::nullopt;
             }
             const auto& s = value.get<std::string>();
-            const auto result = Mapper::instance().getPassivkuehlungId(s);
+            const auto result = Mapper::getPassivkuehlungId(s);
             if (!result.has_value()) {
                 return std::nullopt;
             }
@@ -237,7 +237,7 @@ std::optional<uint16_t> GetRawByType(const SimpleVariant& value, Type type) {
                 return std::nullopt;
             }
             const auto& s = value.get<std::string>();
-            const auto result = Mapper::instance().getErrorId(s);
+            const auto result = Mapper::getErrorId(s);
             if (!result.has_value()) {
                 return std::nullopt;
             }
