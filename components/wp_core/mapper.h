@@ -10,29 +10,23 @@
 
 class Mapper {
    public:
-    std::optional<std::string> getError(const std::uint16_t id) const;
+    Mapper() = delete;
 
-    std::optional<std::uint16_t> getErrorId(const std::string& error) const;
+    static std::optional<std::string> getError(const std::uint16_t id);
 
-    std::optional<std::string> getBetriebsart(const std::uint16_t id) const;
+    static std::optional<std::uint16_t> getErrorId(const std::string& error);
 
-    std::optional<std::uint16_t> getBetriebsartId(const std::string& betriebsart) const;
+    static std::optional<std::string> getBetriebsart(const std::uint16_t id);
 
-    std::optional<std::string> getKuehlmodus(const std::uint16_t id) const;
+    static std::optional<std::uint16_t> getBetriebsartId(const std::string& betriebsart);
 
-    std::optional<std::uint16_t> getKuehlmodusId(const std::string& kuehlmodus) const;
+    static std::optional<std::string> getKuehlmodus(const std::uint16_t id);
 
-    std::optional<std::string> getPassivkuehlung(const std::uint16_t id) const;
+    static std::optional<std::uint16_t> getKuehlmodusId(const std::string& kuehlmodus);
 
-    std::optional<std::uint16_t> getPassivkuehlungId(const std::string& passivkuehlung) const;
+    static std::optional<std::string> getPassivkuehlung(const std::uint16_t id);
 
-    static Mapper& instance() {
-        static Mapper mapper;
-        return mapper;
-    }
-
-   private:
-    Mapper();
+    static std::optional<std::uint16_t> getPassivkuehlungId(const std::string& passivkuehlung);
 };
 
 #endif
