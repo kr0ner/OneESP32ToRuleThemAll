@@ -202,3 +202,20 @@ Special thanks to [@hovhannes85](https://github.com/hovhannes85)
 
 ### Useful links
 [Stiebel Eltron Modbus TCP/IP](https://assets.stiebel-eltron.com/celum/Docs/originalFile/DOC-00081716.pdf)
+
+## License
+
+Copyright (C) 2023-2026 Daniel Kroner (kr0ner)
+
+This project is licensed under the GNU Lesser General Public License v3.0
+(LGPL-3.0) — see [LICENSE](LICENSE). The [COPYRIGHT](COPYRIGHT) file is the
+single global license notice for the entire repository; there are no
+per-file license headers.
+
+For original components solely authored by Daniel Kroner, alternative
+commercial licensing terms are available upon request: **dkroner87@gmail.com**
+
+Portions of the CAN bus protocol handling and core structure were originally
+derived from [ha-stiebel-control](https://github.com/bullitt186/ha-stiebel-control)
+by Bastian Stahmer (LGPL-3.0), based on earlier Elster protocol work by
+Jürg Müller.
