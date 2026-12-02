@@ -61,6 +61,6 @@ sensor:
 packages:
   THZ_BASE:                !include { file: thz_base.yaml }
 
-  SOMMERBETRIEB_HYSTERESE: !include { file: templates/wp_temperature.yaml, vars: { property: "SOMMERBETRIEB_HYSTERESE", update_interval: $interval_slow }}
+  SOMMERBETRIEB_HYSTERESE: !include { file: templates/wp_temperature.yaml, vars: { property: "SOMMERBETRIEB_HYSTERESE", update_interval: $interval_slow, device_class: "temperature_delta" }}
 
   AKTIVE_HEIZSTUFEN:       !include { file: templates/wp_generic.yaml, vars: { property: "AKTIVE_HEIZSTUFEN", update_interval: $interval_medium, icon: "mdi:heat-pump-outline"}}

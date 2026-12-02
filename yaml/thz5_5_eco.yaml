@@ -40,7 +40,7 @@ packages:
   BIVALENZTEMPERATUR_HZG:  !include { file: templates/wp_temperature.yaml, vars: { property: "BIVALENZTEMPERATUR_HZG" }}
   KORREKTUR_AUSSENTEMP:    !include { file: templates/wp_temperature.yaml, vars: { property: "KORREKTUR_AUSSENTEMP"   }}
   TEMP_AUSLEGUNG_HEIZEN:   !include { file: templates/wp_temperature.yaml, vars: { property: "TEMP_AUSLEGUNG_HEIZEN"  }}
-  SOMMERBETRIEB_HYSTERESE: !include { file: templates/wp_temperature.yaml, vars: { property: "SOMMERBETRIEB_HYSTERESE", unit: "°K" }}
+  SOMMERBETRIEB_HYSTERESE: !include { file: templates/wp_temperature.yaml, vars: { property: "SOMMERBETRIEB_HYSTERESE", device_class: "temperature_delta" }}
   RAUMSOLLTEMP_BEREITSCHAFT: !include { file: templates/wp_temperature.yaml, vars: { property: "RAUMSOLLTEMP_BEREITSCHAFT", target: "HK1" }}
   HEIZKREISSOLL_HAND:      !include { file: templates/wp_temperature.yaml, vars: { property: "HEIZKREISSOLL_HAND"     , target: "HK1" }}
   MAX_VORLAUFTEMP_WW:      !include { file: templates/wp_temperature.yaml, vars: { property: "MAX_VORLAUFTEMP_WW"     }}

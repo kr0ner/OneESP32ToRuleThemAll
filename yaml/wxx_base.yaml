@@ -58,7 +58,7 @@ packages:
   SOLLTEMPERATUR_KK_2:                   !include { file: templates/wp_temperature.yaml, vars: { property: "SOLLTEMPERATUR_KK_2", update_interval: $interval_medium , target: "HK2" }}
   ANLAGENFROST:                          !include { file: templates/wp_temperature.yaml, vars: { property: "ANLAGENFROST"       , update_interval: $interval_medium , target: "Kessel" }}
   VORLAUFISTTEMP_NHZ:                    !include { file: templates/wp_temperature.yaml, vars: { property: "VORLAUFISTTEMP_NHZ" , update_interval: $interval_medium , target: "Kessel" }}
-  HYSTERESE_VORLAUFTEMP_KUEHLEN:         !include { file: templates/wp_temperature.yaml, vars: { property: "HYSTERESE_VORLAUFTEMP_KUEHLEN", target: "Kessel", unit: "°K"  }}
+  HYSTERESE_VORLAUFTEMP_KUEHLEN:         !include { file: templates/wp_temperature.yaml, vars: { property: "HYSTERESE_VORLAUFTEMP_KUEHLEN", target: "Kessel", device_class: "temperature_delta"  }}
   STARTTEMPERATUR:                       !include { file: templates/wp_temperature.yaml, vars: { property: "STARTTEMPERATUR"              , target: "HK2"  }}
   VERDICHTER_EINTRITTSTEMP:              !include { file: templates/wp_temperature.yaml, vars: { property: "VERDICHTER_EINTRITTSTEMP", target: "Heizmodul"  }}
   TAUPUNKTTEMP:                          !include { file: templates/wp_temperature.yaml, vars: { property: "TAUPUNKTTEMP", target: "HK2"  }}
@@ -67,9 +67,9 @@ packages:
   UMGEBUNGSTEMPERATUR_INVERTER:          !include { file: templates/wp_temperature.yaml, vars: { property: "UMGEBUNGSTEMPERATUR_INVERTER" , target: "Heizmodul"  }}
   UNTERK_COND:                           !include { file: templates/wp_temperature.yaml, vars: { property: "UNTERK_COND" , target: "Heizmodul"  }}
   TEMPERATUR_INV_VERDICHTER:             !include { file: templates/wp_temperature.yaml, vars: { property: "TEMPERATUR_INV_VERDICHTER" , target: "Heizmodul"  }}
-  IST_UEBERHITZUNG_SAUGGAS_VERDICHTER:   !include { file: templates/wp_temperature.yaml, vars: { property: "IST_UEBERHITZUNG_SAUGGAS_VERDICHTER", target: "Heizmodul", unit: "°K"  }}
-  SOLL_UEBERHITZUNG_SAUGGAS_VERDICHTER:  !include { file: templates/wp_temperature.yaml, vars: { property: "SOLL_UEBERHITZUNG_SAUGGAS_VERDICHTER", target: "Heizmodul", unit: "°K"  }}
-  ADAPTION_UEBERHITZUNG:                 !include { file: templates/wp_temperature.yaml, vars: { property: "ADAPTION_UEBERHITZUNG", target: "Heizmodul", unit: "°K"  }}
+  IST_UEBERHITZUNG_SAUGGAS_VERDICHTER:   !include { file: templates/wp_temperature.yaml, vars: { property: "IST_UEBERHITZUNG_SAUGGAS_VERDICHTER", target: "Heizmodul", device_class: "temperature_delta"  }}
+  SOLL_UEBERHITZUNG_SAUGGAS_VERDICHTER:  !include { file: templates/wp_temperature.yaml, vars: { property: "SOLL_UEBERHITZUNG_SAUGGAS_VERDICHTER", target: "Heizmodul", device_class: "temperature_delta"  }}
+  ADAPTION_UEBERHITZUNG:                 !include { file: templates/wp_temperature.yaml, vars: { property: "ADAPTION_UEBERHITZUNG", target: "Heizmodul", device_class: "temperature_delta"  }}
   MINTEMP:                               !include { file: templates/wp_temperature.yaml, vars: { property: "MINTEMP"            , target: "HK2"  }}
   MAXTEMP:                               !include { file: templates/wp_temperature.yaml, vars: { property: "MAXTEMP"            , target: "HK2"  }}
 
