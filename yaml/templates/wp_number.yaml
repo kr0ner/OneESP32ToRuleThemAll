@@ -6,11 +6,12 @@ defaults:
   icon: "mdi:valve"
   unit: ""
   exposed: "true"
+  name_suffix: ""
 
 number:
   - platform: template
-    name: ${property}
-    id: ${property}
+    name: ${property}${name_suffix}
+    id: ${property}${name_suffix}
     icon: ${icon}
     unit_of_measurement: ${unit}
     min_value: ${min}
@@ -36,14 +37,14 @@ number:
             condition:
               lambda: |-
                 #if defined(ANALYTICS)
-                  return getWhitelistedEntities().contains(id(${property}));
+                  return getWhitelistedEntities().contains(id(${property}${name_suffix}));
                 #else
                   return false;
                 #endif
             then:
               - script.execute:
                   id: mqtt_push_event
-                  suffix: ${property}
+                  suffix: ${property}${name_suffix}
                   payload: !lambda 'return to_string(x);'
 
 esphome:
@@ -55,15 +56,15 @@ esphome:
                                                       {CanNode::Heizmodul,Property::k${property}}},[](const SimpleVariant& value){
                 static_assert(holds_float<Property::k${property}.type>, "Only float-backed properties are supported by wp_number.");
                 const auto newValue{value.get<float>()};
-                auto property{id(${property})};
-                if(!std::is_eq(property->state <=> newValue)) {
-                  property->publish_state(newValue);
+                auto number{id(${property}${name_suffix})};
+                if(!std::is_eq(number->state <=> newValue)) {
+                  number->publish_state(newValue);
                 }
             });
 
             #if defined(ANALYTICS)
               if(${exposed}) {
-                getWhitelistedEntities().insert(id(${property}));
+                getWhitelistedEntities().insert(id(${property}${name_suffix}));
               }
             #endif
     - priority: -100.0
