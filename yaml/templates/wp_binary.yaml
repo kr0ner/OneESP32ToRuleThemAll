@@ -1,10 +1,11 @@
 defaults:
   exposed: "true"
+  name_suffix: ""
 
 binary_sensor:
   - platform: template
-    name: ${name}
-    id: ${name}
+    name: ${name}${name_suffix}
+    id: ${name}${name_suffix}
     trigger_on_initial_state: true
     on_state:
       then:
@@ -12,14 +13,14 @@ binary_sensor:
             condition:
               lambda: |-
                 #if defined(ANALYTICS)
-                  return getWhitelistedEntities().contains(id(${name}));
+                  return getWhitelistedEntities().contains(id(${name}${name_suffix}));
                 #else
                   return false;
                 #endif
             then:
               - script.execute:
                   id: mqtt_push_event
-                  suffix: ${name}
+                  suffix: ${name}${name_suffix}
                   payload: !lambda 'return x ? "On" : "Off";'
 
 esphome:
@@ -29,6 +30,6 @@ esphome:
         - lambda: |-
             #if defined(ANALYTICS)
               if(${exposed}) {
-                getWhitelistedEntities().insert(id(${name}));
+                getWhitelistedEntities().insert(id(${name}${name_suffix}));
               }
             #endif
