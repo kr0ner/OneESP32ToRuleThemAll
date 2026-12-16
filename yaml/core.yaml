@@ -4,6 +4,8 @@
 #                                       #
 #########################################
 esphome:
+  includes:
+    - <bitset>
   build_flags:
     - "-std=gnu++2a"
     - "-DESPCLIENT_ID=$espclient_can_id"
