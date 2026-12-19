@@ -75,7 +75,11 @@ constexpr IdTextEntry kErrorMap[] = {{0x0000, "OK"},
                                      {0x3c00, "Inverterfehler"}};
 #else
 // WPL / TTF error codes
-constexpr IdTextEntry kErrorMap[] = {{0x0002, "Schuetz klebt"},
+constexpr IdTextEntry kErrorMap[] = {
+#if defined(WPL_33)
+                                     {0x0000, "OK"},  // WPL 33 reports 0 while no error is active
+#endif
+                                     {0x0002, "Schuetz klebt"},
                                      {0x0003, "ERR HD-SENSOR"},
                                      {0x0004, "Hochdruck"},
                                      {0x0005, "Verdampferfuehler"},
@@ -110,6 +114,10 @@ constexpr IdTextEntry kBetriebsartMap[] = {{0x0000, "Notbetrieb"}, {0x0100, "Ber
 // WPL / WPE use plain byte encoded betriebsart codes
 constexpr IdTextEntry kBetriebsartMap[] = {{0x00, "Notbetrieb"}, {0x01, "Bereitschaft"}, {0x02, "Programm"},
                                            {0x03, "Komfort"},    {0x04, "Eco"},          {0x05, "Warmwasser"}};
+#elif defined(WPL_33)
+// WPL 33 uses high-byte encoded codes with its own mode names
+constexpr IdTextEntry kBetriebsartMap[] = {{0x0000, "Notbetrieb"}, {0x0100, "Bereitschaft"},  {0x0200, "Automatik"},
+                                           {0x0300, "Tagbetrieb"}, {0x0400, "Absenkbetrieb"}, {0x0500, "Warmwasser"}};
 #else
 // THZ / remaining devices use high-byte encoded betriebsart codes
 constexpr IdTextEntry kBetriebsartMap[] = {{0x0000, "Notbetrieb"},    {0x0100, "Bereitschaft"}, {0x0300, "Tagbetrieb"},
