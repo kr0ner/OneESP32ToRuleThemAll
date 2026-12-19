@@ -47,7 +47,8 @@ esphome:
               static_assert(holds_float<Property::k${property_kwh}.type>, "Only float-backed properties are supported by wp_daily_energy_combined.");
               const auto newValue{value.get<std::uint16_t>() + id(${property_wh}).state};
               auto property{id(${sensor_name})};
-              if(!std::is_eq(property->state <=> newValue)) {
+              // Only publish strictly increasing values.
+              if (std::isnan(property->state) || newValue > property->state) {
                 property->publish_state(newValue);
               }
             });
