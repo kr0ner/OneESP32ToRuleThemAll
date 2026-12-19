@@ -18,7 +18,6 @@ sensor:
     lambda: |-
         queueRequest(CanNode::${target}, Property::k${scaled_property});
         return {};
-      
   - platform: template
     name: ${sensor_name}
     id: ${sensor_name}
@@ -45,7 +44,8 @@ esphome:
               static_assert(holds_float<Property::k${property}.type>, "Only float-backed properties are supported by wp_generic_combined.");
               const auto newValue{value.get<std::uint16_t>() + id(${scaled_property}).state};
               auto property{id(${sensor_name})};
-              if(!std::is_eq(property->state <=> newValue)) {
+              // Only publish strictly increasing values.
+              if (std::isnan(property->state) || newValue > property->state) {
                 property->publish_state(newValue);
               }
             });
