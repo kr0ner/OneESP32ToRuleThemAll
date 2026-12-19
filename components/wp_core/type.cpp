@@ -72,7 +72,13 @@ SimpleVariant GetValueByType(const std::uint16_t value, const Type type) {
             if (result.has_value()) {
                 return result.value();
             } else {
+#if defined(WPL_33)
+                // show the raw code, so unmapped values can be looked up and added to the error map
+                snprintf(buffer, sizeof(buffer), "Unknown (%u)", static_cast<unsigned>(value));
+                return std::string(buffer);
+#else
                 return std::string("Unknown");
+#endif
             }
         }
         // just convert to float and handle the decimals in yaml
