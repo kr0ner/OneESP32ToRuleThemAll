@@ -129,6 +129,7 @@ After the pull finishes, go back to your **ESPHome Dashboard** and click **Insta
 flowchart LR
     core[core.yaml<br>System Core] --> wxx[wxx_base.yaml<br>Common WXX Base]
     core --> txx[txx_base.yaml<br>Common TXX Base]
+    core --> wpl33([wpl33.yaml<br>Manifest])
 
     wxx --> wpl_base[wpl_base.yaml<br>Common WPL Base]
     wxx --> wpla5base[wpl_a_base.yaml<br>Common WPL-A Base]
@@ -155,6 +156,7 @@ flowchart LR
     style wpl17 stroke-width:2px
     style wpl23 stroke-width:2px
     style wpl25 stroke-width:2px
+    style wpl33 stroke-width:2px
     style wpei stroke-width:2px
     style wpla5base stroke-width:2px
     style wpla5 stroke-width:2px
@@ -169,6 +171,7 @@ flowchart LR
 * **System Core (`core.yaml`)**: Fundamental hardware and network operations.
 * **Series Common Layer (`txx_base.yaml`)**: Shared logic specifically for the TXX (THZ/TTF) family.
 * **Model Base Layer (`thz_base.yaml`, `wpl_a_base.yaml`)**: Heavy lifting and C++ logic for specific sub-families.
+* **Standalone Manifests (`wpl33.yaml`)**: Include `core.yaml` directly instead of a series or model base layer, because most of the shared base properties are never answered by that unit.
 * **Device Manifests (e.g. `thz304.yaml`, `thz504.yaml`, `wpl13.yaml`)**: The clean, top-level "recipes" used to compile the firmware.
 
 ## Add new readings from heat pump / adopt to your device
