@@ -2,11 +2,12 @@ defaults:
   target: "Kessel"
   icon: "mdi:toggle-switch-variant"
   exposed: "true"
+  name_suffix: ""
 
 switch:
   - platform: template
-    name: ${property}
-    id: ${property}
+    name: ${property}${name_suffix}
+    id: ${property}${name_suffix}
     icon: ${icon}
     restore_mode: DISABLED
     turn_on_action:
@@ -21,14 +22,14 @@ switch:
             condition:
               lambda: |-
                 #if defined(ANALYTICS)
-                  return getWhitelistedEntities().contains(id(${property}));
+                  return getWhitelistedEntities().contains(id(${property}${name_suffix}));
                 #else
                   return false;
                 #endif
             then:
               - script.execute:
                   id: mqtt_push_event
-                  suffix: ${property}
+                  suffix: ${property}${name_suffix}
                   payload: !lambda 'return x ? "On" : "Off";'
 
 esphome:
@@ -37,19 +38,19 @@ esphome:
       then:
         - lambda: |-
             static_assert(holds_bool<Property::k${property}.type>, "Only bool-backed properties (et_bool, et_little_bool) are supported by wp_switch.");
-            ESP_LOGE("DEBUG_LAMBDA", "Lambda executing for: %s", "${property}");
+            ESP_LOGE("DEBUG_LAMBDA", "Lambda executing for: %s", "${property}${name_suffix}");
             CallbackHandler::instance().addCallbacks({{CanNode::${target},Property::k${property}},
                                                       {CanNode::Heizmodul,Property::k${property}}}, [](const SimpleVariant& value){
                 const auto newValue{value.get<bool>()};
-                auto property{id(${property})};
-                if(property->state != newValue) {
-                  property->publish_state(newValue);
+                auto sw{id(${property}${name_suffix})};
+                if(sw->state != newValue) {
+                  sw->publish_state(newValue);
                 }
             });
 
             #if defined(ANALYTICS)
               if(${exposed}) {
-                getWhitelistedEntities().insert(id(${property}));
+                getWhitelistedEntities().insert(id(${property}${name_suffix}));
               }
             #endif
     - priority: -100.0
