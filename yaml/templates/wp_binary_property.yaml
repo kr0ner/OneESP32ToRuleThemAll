@@ -1,0 +1,37 @@
+# Binary sensor that is read from a property on the CAN bus. In contrast to
+# wp_binary.yaml, which only declares the entity and leaves publishing to
+# somebody else (e.g. a status word decoder), this one requests the property
+# and publishes the result itself. Any value but 0 is considered to be "on".
+defaults:
+  target: "Kessel"
+  update_interval: $interval_once_in_a_while
+  exposed: "true"
+
+packages:
+  BINARY: !include { file: wp_binary.yaml, vars: { name: "${name}", exposed: "${exposed}" }}
+
+interval:
+  - interval: ${update_interval}
+    startup_delay: ${update_interval}
+    then:
+      - lambda: |-
+          queueRequest(CanNode::${target}, Property::k${property});
+
+esphome:
+  on_boot:
+    - priority: -50
+      then:
+        - lambda: |-
+            CallbackHandler::instance().addCallback({CanNode::${target},Property::k${property}},[](const SimpleVariant& value){
+                static_assert(Property::k${property}.type == Type::et_default, "Only raw properties are supported by wp_binary_property.");
+                const auto rawValue{value.get<std::uint16_t>()};
+                // 0x8000 is reported if the value is not available
+                if(rawValue != 0x8000U) {
+                  id(${name}).publish_state(rawValue != 0U);
+                }
+            });
+    - priority: -100.0
+      then:
+        - delay: 250ms
+        - lambda: |-
+            queueRequest(CanNode::${target}, Property::k${property});

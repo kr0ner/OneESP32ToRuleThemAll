@@ -12,6 +12,14 @@
 #
 # Everything in this file is shared by all WPL-A variants. Variant files
 # (wpl_a_5.yaml, wpl_a_7.yaml, ...) include this and add only their deltas.
+#
+# ww_setpoint_*: CAN node and range of the DHW comfort/eco setpoints. The node
+# differs between the variants, see wpl_a_7.yaml.
+defaults:
+  ww_setpoint_target: "Kessel"
+  ww_setpoint_min: "30"
+  ww_setpoint_max: "65"
+
 esphome:
   on_boot:
     - priority: -50
@@ -60,7 +68,7 @@ packages:
   SILENT_MODE_2:                        !include { file: templates/wp_binary.yaml, vars: { name: "SILENT_MODE_2" }}
 
   # EVU lock flag 0xabe1, served by the Manager (single-wire tariff signal)
-  EVU_SPERRE:                           !include { file: templates/wp_binary.yaml, vars: { name: "EVU_SPERRE", property: "EVU_SPERRE", target: "Manager" }}
+  EVU_SPERRE:                           !include { file: templates/wp_binary_property.yaml, vars: { name: "EVU_SPERRE", property: "EVU_SPERRE", target: "Manager" }}
 
   # runtime counters (panel: Info -> Waermepumpe -> Laufzeit). The A-series
   # answers these on the Heizmodul, unlike WPL-13/17 which report them via
@@ -80,9 +88,9 @@ packages:
   EL_ENERGIEAUFNAHME_WW_NHZ_SUMME_KWH:  !include { file: templates/wp_generic_combined.yaml, vars: { sensor_name: "EL_ENERGIEAUFNAHME_WW_NHZ_SUMME_KWH" , scaled_property: "EL_ENERGIEAUFNAHME_WW_NHZ_SUM_MWH" , property: "EL_ENERGIEAUFNAHME_WW_NHZ_SUM_KWH" , unit: "kWh", accuracy_decimals: "0", scaler: "1000", icon: "mdi:flash" , target: "Heizmodul", state_class: "total_increasing" }}
 
   # warm water. The WPL-A models have no integrated DHW tank, the comfort/eco
-  # setpoints 0x0013/0x0a06 address the external storage via Kessel.
-  KOMFORTTEMPERATUR_WW:                 !include { file: templates/wp_number.yaml, vars: { property: "KOMFORTTEMPERATUR_WW", min: "30", max: "65", step: "0.5", accuracy_decimals: "1", unit: "°C", target: "Kessel" }}
-  WW_ECO_TEMP:                          !include { file: templates/wp_number.yaml, vars: { property: "WW_ECO_TEMP", min: "30", max: "65", step: "0.5", accuracy_decimals: "1", unit: "°C", target: "Kessel" }}
+  # setpoints 0x0013/0x0a06 address the external storage.
+  KOMFORTTEMPERATUR_WW:                 !include { file: templates/wp_number.yaml, vars: { property: "KOMFORTTEMPERATUR_WW", min: "${ww_setpoint_min}", max: "${ww_setpoint_max}", step: "0.5", accuracy_decimals: "1", unit: "°C", target: "${ww_setpoint_target}" }}
+  WW_ECO_TEMP:                          !include { file: templates/wp_number.yaml, vars: { property: "WW_ECO_TEMP", min: "${ww_setpoint_min}", max: "${ww_setpoint_max}", step: "0.5", accuracy_decimals: "1", unit: "°C", target: "${ww_setpoint_target}" }}
   SOLLTEMP_WW:                          !include { file: templates/wp_temperature.yaml, vars: { property: "SPEICHERSOLLTEMP", update_interval: $interval_medium }}
   ISTTEMP_WW:                           !include { file: templates/wp_temperature.yaml, vars: { property: "SPEICHERISTTEMP", update_interval: $interval_medium }}
 
