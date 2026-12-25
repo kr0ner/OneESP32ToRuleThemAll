@@ -10,6 +10,19 @@
 esphome:
   build_flags:
     - "-DWPL_A_7"
+  on_boot:
+    - priority: -50
+      then:
+        - lambda: |-
+            // The Manager reports its commanded state here, not the actual flow.
+            // Only bit 10 has been verified so far, the raw word stays exposed.
+            CallbackHandler::instance().addCallback(std::make_pair(CanNode::Manager,Property::kWAERMEPUMPEN_STATUS),[](const SimpleVariant& value){
+              const auto word{static_cast<std::uint16_t>(value)};
+              // 0x8000 is reported if the value is not available
+              if(word != 0x8000U) {
+                id(ZIRKULATIONSPUMPE).publish_state(std::bitset<16U>{word}.test(10U));
+              }
+            });
 
 #########################################
 #                                       #
@@ -37,6 +50,7 @@ packages:
   # Manager broadcasts
   EINGESCHALTETE_STUFEN:                !include { file: templates/wp_generic.yaml, vars: { property: "EINGESCHALTETE_STUFEN", target: "Manager" }}
   WAERMEPUMPEN_STATUS:                  !include { file: templates/wp_generic.yaml, vars: { property: "WAERMEPUMPEN_STATUS", target: "Manager" }}
+  ZIRKULATIONSPUMPE:                    !include { file: templates/wp_binary.yaml, vars: { name: "ZIRKULATIONSPUMPE" }}
   EVU_SPERRE_AKTIV:                     !include { file: templates/wp_generic.yaml, vars: { property: "EVU_SPERRE_AKTIV", target: "Manager" }}
 
   # domestic hot water energy. The SUMME counters are updated once a day, the
