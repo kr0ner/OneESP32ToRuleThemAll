@@ -77,6 +77,10 @@ packages:
   MAXIMALE_VORLAUFTEMP_WW:              !include { file: templates/wp_temperature.yaml, vars: { property: "MAXIMALE_VORLAUFTEMP_WW", update_interval: $interval_once_in_a_while, target: "Kessel" }}
   WARMWASSERHYSTERESE:                  !include { file: templates/wp_temperature.yaml, vars: { property: "WARMWASSERHYSTERESE", update_interval: $interval_once_in_a_while, device_class: "temperature_delta", target: "Kessel" }}
   SOLLSPREIZUNG:                        !include { file: templates/wp_temperature.yaml, vars: { property: "SOLLSPREIZUNG", update_interval: $interval_once_in_a_while, device_class: "temperature_delta", target: "Kessel" }}
+  ANTILEGIONELLEN_SOLLTEMP:             !include { file: templates/wp_temperature.yaml, vars: { property: "ANTILEGIONELLEN_SOLLTEMP", update_interval: $interval_once_in_a_while, target: "Kessel" }}
+  SENSORABGLEICH_VORLAUF_WP:            !include { file: templates/wp_temperature.yaml, vars: { property: "SENSORABGLEICH_VORLAUF_WP", update_interval: $interval_once_in_a_while, device_class: "temperature_delta", target: "Manager" }}
+  SENSORABGLEICH_VORLAUF_NHZ:           !include { file: templates/wp_temperature.yaml, vars: { property: "SENSORABGLEICH_VORLAUF_NHZ", update_interval: $interval_once_in_a_while, device_class: "temperature_delta", target: "Manager" }}
+  SENSORABGLEICH_RUECKLAUF_WP:          !include { file: templates/wp_temperature.yaml, vars: { property: "SENSORABGLEICH_RUECKLAUF_WP", update_interval: $interval_once_in_a_while, device_class: "temperature_delta", target: "Manager" }}
   WAERMEBEDARF:                         !include { file: templates/wp_generic.yaml, vars: { property: "WAERMEBEDARF", update_interval: $interval_once_in_a_while, unit: "kW", accuracy_decimals: "1", target: "Kessel" }}
   STILLSTANDSZEIT:                      !include { file: templates/wp_generic.yaml, vars: { property: "STILLSTANDSZEIT", update_interval: $interval_once_in_a_while, unit: "min", target: "Kessel" }}
   REGLERDYNAMIK_HEIZEN:                 !include { file: templates/wp_generic.yaml, vars: { property: "REGLERDYNAMIK_HEIZEN", update_interval: $interval_once_in_a_while, target: "Kessel" }}

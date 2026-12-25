@@ -488,7 +488,11 @@ struct Property : public oe32trta::detail::Property {
     PROPERTY(FET_ECO, 0x4ec4);
     PROPERTY(VERDICHTER_SOFORTSTART, 0x4ef4);
     PROPERTY(INBETRIEBNAHME_NOTBETRIEB, 0x4ef5);
+#if defined(WPL_A_7)
+    PROPERTY(ANTILEGIONELLEN_SOLLTEMP, 0x4ef9, Type::et_dec_val);
+#else
     PROPERTY(WW_SOLLTEMPERATUR, 0x4ef9, Type::et_dec_val);
+#endif
     PROPERTY(EINGESCHALTETE_STUFEN, 0x4efa);
     PROPERTY(LAUFZEIT_VD_KUEHLEN, 0x4efc);
     PROPERTY(LAUFZEIT_VD_WW, 0x4efd);
