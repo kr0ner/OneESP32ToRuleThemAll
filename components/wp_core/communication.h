@@ -35,7 +35,7 @@ struct CanNode {
     static CanNode* FET;
     static CanNode* MFG;
     static CanNode* Manager;
-    static CanNode* WW;
+    static CanNode* Warmwasser;
 };
 
 using Task = std::pair<const CanNode*, const Property>;

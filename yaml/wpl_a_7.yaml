@@ -27,12 +27,12 @@ globals:
 #                                       #
 #########################################
 packages:
-  # DHW circuit. The Manager polls the storage temperature from this node and
-  # it is the only one serving the DHW setpoints. Kessel reports them as not
-  # available (0x8000).
-  WW:                                   !include { file: templates/wp_can_id.yaml, vars: { can_node: "WW", can_id: "0x201" }}
+  # DHW circuit of the WPM (0x201). It serves the storage temperature and the
+  # DHW setpoints. Kessel reports the setpoints as not available (0x8000).
+  # This is not the display unit (FES), which has its own node 0x100.
+  Warmwasser:                           !include { file: templates/wp_can_id.yaml, vars: { can_node: "Warmwasser", can_id: "0x201" }}
 
-  WPL_A_BASE:                           !include { file: wpl_a_base.yaml, vars: { ww_setpoint_target: "WW", ww_setpoint_min: "10", ww_setpoint_max: "60" }}
+  WPL_A_BASE:                           !include { file: wpl_a_base.yaml, vars: { ww_setpoint_target: "Warmwasser", ww_setpoint_min: "10", ww_setpoint_max: "60" }}
 
   # Manager broadcasts
   EINGESCHALTETE_STUFEN:                !include { file: templates/wp_generic.yaml, vars: { property: "EINGESCHALTETE_STUFEN", target: "Manager" }}
