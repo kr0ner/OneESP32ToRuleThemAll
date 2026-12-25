@@ -408,6 +408,13 @@ struct Property : public oe32trta::detail::Property {
     PROPERTY(WAERMEPUMPEN_STATUS, 0x4eda);
 #endif
 
+#if defined(WPL_A_7)
+    PROPERTY(VERDAMPFEREINTRITTSTEMP, 0x4fa3, Type::et_dec_val);
+    PROPERTY(EXPANSIONSVENTILEINTRITTSTEMP, 0x4fa5, Type::et_dec_val);
+    PROPERTY(WARMWASSER_EFFIZIENZ_TAG, 0x5021, Type::et_cent_val);
+    PROPERTY(WARMWASSER_EFFIZIENZ_JAHR, 0x5022, Type::et_cent_val);
+#endif
+
 #if defined(WPL_A_5) || defined(WPL_A_7)
     PROPERTY(KOMFORTTEMPERATUR_WW, 0x0013, Type::et_dec_val);
     PROPERTY(EVU_SPERRE_AKTIV, 0x0074);

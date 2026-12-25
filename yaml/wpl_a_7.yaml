@@ -39,13 +39,20 @@ packages:
   WAERMEPUMPEN_STATUS:                  !include { file: templates/wp_generic.yaml, vars: { property: "WAERMEPUMPEN_STATUS", target: "Manager" }}
   EVU_SPERRE_AKTIV:                     !include { file: templates/wp_generic.yaml, vars: { property: "EVU_SPERRE_AKTIV", target: "Manager" }}
 
-  # domestic hot water energy
+  # domestic hot water energy. The SUMME counters are updated once a day, the
+  # display adds the value of the current day on top.
   WAERMEERTRAG_WW_SUMME_MWH:            !include { file: templates/wp_generic_combined.yaml, vars: { sensor_name: "WAERMEERTRAG_WW_SUMME_MWH", scaled_property: "WAERMEERTRAG_WW_SUM_KWH", property: "WAERMEERTRAG_WW_SUM_MWH", unit: "MWh", accuracy_decimals: "3", icon: "mdi:fire", target: "Heizmodul", state_class: "total_increasing" }}
   EL_ENERGIEAUFNAHME_WW_SUMME_KWH:      !include { file: templates/wp_generic_combined.yaml, vars: { sensor_name: "EL_ENERGIEAUFNAHME_WW_SUMME_KWH", scaled_property: "EL_ENERGIEAUFNAHME_WW_SUM_MWH", property: "EL_ENERGIEAUFNAHME_WW_SUM_KWH", unit: "kWh", accuracy_decimals: "0", scaler: "1000", icon: "mdi:flash", target: "Heizmodul", state_class: "total_increasing" }}
   EL_ENERGIEAUFNAHME_WW_TAG_SUMME_KWH:  !include { file: templates/wp_daily_energy_combined.yaml, vars: { sensor_name: "EL_ENERGIEAUFNAHME_WW_TAG_SUMME_KWH", property_wh: "EL_ENERGIEAUFNAHME_WW_TAG_WH", property_kwh: "EL_ENERGIEAUFNAHME_WW_TAG_KWH", target: "Heizmodul" }}
   WAERMEERTRAG_WW_TAG_SUMME_KWH:        !include { file: templates/wp_daily_energy_combined.yaml, vars: { sensor_name: "WAERMEERTRAG_WW_TAG_SUMME_KWH", property_wh: "WAERMEERTRAG_WW_TAG_WH", property_kwh: "WAERMEERTRAG_WW_TAG_KWH", target: "Heizmodul" }}
+  WARMWASSER_EFFIZIENZ_TAG:             !include { file: templates/wp_generic.yaml, vars: { property: "WARMWASSER_EFFIZIENZ_TAG", update_interval: $interval_very_slow, accuracy_decimals: "2", target: "Manager" }}
+  WARMWASSER_EFFIZIENZ_JAHR:            !include { file: templates/wp_generic.yaml, vars: { property: "WARMWASSER_EFFIZIENZ_JAHR", update_interval: $interval_very_slow, accuracy_decimals: "2", target: "Manager" }}
 
   # operating values
+  PUFFERSOLLTEMP:                       !include { file: templates/wp_temperature.yaml, vars: { property: "PUFFERSOLLTEMP", update_interval: $interval_medium, target: "Kessel" }}
+  FROSTSCHUTZTEMPERATUR:                !include { file: templates/wp_temperature.yaml, vars: { property: "FROSTSCHUTZTEMPERATUR", update_interval: $interval_medium, target: "Heizmodul" }}
+  VERDAMPFEREINTRITTSTEMP:              !include { file: templates/wp_temperature.yaml, vars: { property: "VERDAMPFEREINTRITTSTEMP", update_interval: $interval_medium, target: "Heizmodul" }}
+  EXPANSIONSVENTILEINTRITTSTEMP:        !include { file: templates/wp_temperature.yaml, vars: { property: "EXPANSIONSVENTILEINTRITTSTEMP", update_interval: $interval_medium, target: "Heizmodul" }}
   AUSSENTEMPERATUR_WP:                  !include { file: templates/wp_temperature.yaml, vars: { property: "AUSSENTEMPERATUR_WP", update_interval: $interval_medium, target: "Heizmodul" }}
   WP_WASSERVOLUMENSTROM:                !include { file: templates/wp_generic.yaml, vars: { property: "WP_WASSERVOLUMENSTROM", update_interval: $interval_medium, unit: "l/min", icon: "mdi:water", accuracy_decimals: "1", target: "Heizmodul" }}
   LUEFTERLEISTUNG_REL:                  !include { file: templates/wp_generic.yaml, vars: { property: "LUEFTERLEISTUNG_REL", update_interval: $interval_medium, unit: "%", icon: "mdi:fan", target: "Heizmodul" }}
