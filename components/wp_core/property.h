@@ -409,6 +409,7 @@ struct Property : public oe32trta::detail::Property {
 #endif
 
 #if defined(WPL_A_7)
+    PROPERTY(UNTERKUEHLUNG_EXV_EINTRITT, 0x4f9f, Type::et_dec_val);
     PROPERTY(VERDAMPFEREINTRITTSTEMP, 0x4fa3, Type::et_dec_val);
     PROPERTY(EXPANSIONSVENTILEINTRITTSTEMP, 0x4fa5, Type::et_dec_val);
     PROPERTY(WARMWASSER_EFFIZIENZ_TAG, 0x5021, Type::et_cent_val);

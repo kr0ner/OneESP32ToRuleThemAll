@@ -58,6 +58,17 @@ packages:
   LUEFTERLEISTUNG_REL:                  !include { file: templates/wp_generic.yaml, vars: { property: "LUEFTERLEISTUNG_REL", update_interval: $interval_medium, unit: "%", icon: "mdi:fan", target: "Heizmodul" }}
   OEFFNUNGSGRAD_EXV:                    !include { file: templates/wp_generic.yaml, vars: { property: "OEFFNUNGSGRAD_EXV", update_interval: $interval_medium, unit: "%", icon: "mdi:valve", accuracy_decimals: "1", target: "Heizmodul" }}
 
+  # refrigerant circuit (DIAGNOSE > ANALYSE WAERMEPUMPE)
+  SOLL_UEBERHITZUNG:                    !include { file: templates/wp_temperature.yaml, vars: { property: "SOLL_UEBERHITZUNG", update_interval: $interval_medium, device_class: "temperature_delta", target: "Heizmodul" }}
+  IST_UEBERHITZUNG_V:                   !include { file: templates/wp_temperature.yaml, vars: { property: "IST_UEBERHITZUNG_V", update_interval: $interval_medium, device_class: "temperature_delta", target: "Heizmodul" }}
+  REGELABWEICHUNG:                      !include { file: templates/wp_temperature.yaml, vars: { property: "REGELABWEICHUNG", update_interval: $interval_medium, device_class: "temperature_delta", target: "Heizmodul" }}
+  UNTERKUEHLUNG_EXV_EINTRITT:           !include { file: templates/wp_temperature.yaml, vars: { property: "UNTERKUEHLUNG_EXV_EINTRITT", update_interval: $interval_medium, device_class: "temperature_delta", target: "Heizmodul" }}
+  VORSTEUER_OEFFNUNGSGRAD_EXV:          !include { file: templates/wp_generic.yaml, vars: { property: "VORSTEUER_OEFFNUNGSGRAD_EXV", update_interval: $interval_medium, unit: "%", icon: "mdi:valve", accuracy_decimals: "1", target: "Heizmodul" }}
+  OEFFNUNGSGRAD_BYPASSVENT:             !include { file: templates/wp_generic.yaml, vars: { property: "OEFFNUNGSGRAD_BYPASSVENT", update_interval: $interval_medium, unit: "%", icon: "mdi:valve", accuracy_decimals: "1", target: "Heizmodul" }}
+  P_FAKTOR:                             !include { file: templates/wp_generic.yaml, vars: { property: "P_FAKTOR", update_interval: $interval_once_in_a_while, accuracy_decimals: "2", target: "Heizmodul" }}
+  I_FAKTOR:                             !include { file: templates/wp_generic.yaml, vars: { property: "I_FAKTOR", update_interval: $interval_once_in_a_while, accuracy_decimals: "2", target: "Heizmodul" }}
+  D_FAKTOR:                             !include { file: templates/wp_generic.yaml, vars: { property: "D_FAKTOR", update_interval: $interval_once_in_a_while, accuracy_decimals: "2", target: "Heizmodul" }}
+
   # settings, read-only. Polled once in a while to pick up changes that were
   # made on the display.
   AUSSENTEMPERATUR_EINST:               !include { file: templates/wp_temperature.yaml, vars: { property: "AUSSENTEMPERATUR_EINST", update_interval: $interval_once_in_a_while, target: "Kessel" }}
