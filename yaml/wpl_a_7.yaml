@@ -106,6 +106,17 @@ packages:
   KOMBISPEICHER:                        !include { file: templates/wp_binary_property.yaml, vars: { property: "KOMBISPEICHER", name: "KOMBISPEICHER", target: "Kessel" }}
   ANTILEGIONELLENBEHANDLUNG:            !include { file: templates/wp_binary_property.yaml, vars: { property: "ANTILEGIONELLENBEHANDLUNG", name: "ANTILEGIONELLENBEHANDLUNG", target: "Kessel" }}
 
+  # legionella program (PROGRAMME / ANTILEGIONELLENPROGRAMM on the display).
+  # Start time in 15 minute steps and one flag per weekday, served by the Manager.
+  ANTILEGIONELLEN_PROGRAMM_STARTZEIT:   !include { file: templates/wp_time.yaml, vars: { property: "ANTILEGIONELLEN_PROGRAMM_STARTZEIT", name: "ANTILEGIONELLEN_PROGRAMM_STARTZEIT", target: "Manager" }}
+  ANTILEGIONELLEN_PROGRAMM_MONTAG:      !include { file: templates/wp_switch.yaml, vars: { property: "ANTILEGIONELLEN_PROGRAMM_MONTAG", icon: "mdi:calendar-check", target: "Manager" }}
+  ANTILEGIONELLEN_PROGRAMM_DIENSTAG:    !include { file: templates/wp_switch.yaml, vars: { property: "ANTILEGIONELLEN_PROGRAMM_DIENSTAG", icon: "mdi:calendar-check", target: "Manager" }}
+  ANTILEGIONELLEN_PROGRAMM_MITTWOCH:    !include { file: templates/wp_switch.yaml, vars: { property: "ANTILEGIONELLEN_PROGRAMM_MITTWOCH", icon: "mdi:calendar-check", target: "Manager" }}
+  ANTILEGIONELLEN_PROGRAMM_DONNERSTAG:  !include { file: templates/wp_switch.yaml, vars: { property: "ANTILEGIONELLEN_PROGRAMM_DONNERSTAG", icon: "mdi:calendar-check", target: "Manager" }}
+  ANTILEGIONELLEN_PROGRAMM_FREITAG:     !include { file: templates/wp_switch.yaml, vars: { property: "ANTILEGIONELLEN_PROGRAMM_FREITAG", icon: "mdi:calendar-check", target: "Manager" }}
+  ANTILEGIONELLEN_PROGRAMM_SAMSTAG:     !include { file: templates/wp_switch.yaml, vars: { property: "ANTILEGIONELLEN_PROGRAMM_SAMSTAG", icon: "mdi:calendar-check", target: "Manager" }}
+  ANTILEGIONELLEN_PROGRAMM_SONNTAG:     !include { file: templates/wp_switch.yaml, vars: { property: "ANTILEGIONELLEN_PROGRAMM_SONNTAG", icon: "mdi:calendar-check", target: "Manager" }}
+
 #########################################
 #                                       #
 #   Sensors                             #
