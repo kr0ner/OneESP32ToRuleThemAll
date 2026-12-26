@@ -24,11 +24,11 @@ datetime:
           ESP_LOGI("Time", "Setting new time %02u:%02u (block %u) for %s", snapped_hour, snapped_minute, blocks, "${property}");
 
           // Publish snapped value directly to HA (optimistic: false prevents ESPHome from overwriting it).
-          auto &ent = id(${name});
-          const_cast<uint8_t &>(ent.hour) = snapped_hour;
-          const_cast<uint8_t &>(ent.minute) = snapped_minute;
-          const_cast<uint8_t &>(ent.second) = 0;
-          ent.publish_state();
+          auto *ent = id(${name});
+          const_cast<uint8_t &>(ent->hour) = snapped_hour;
+          const_cast<uint8_t &>(ent->minute) = snapped_minute;
+          const_cast<uint8_t &>(ent->second) = 0;
+          ent->publish_state();
 
           queueTransmission(CanNode::${target}, Property::k${property}, blocks);
     on_value:
@@ -55,11 +55,11 @@ esphome:
             CallbackHandler::instance().addCallback({CanNode::${target}, Property::k${property}}, [](const SimpleVariant& value) {
                 static_assert(holds_float<Property::k${property}.type>, "Only float-backed properties are supported by wp_time.");
                 const auto blocks = static_cast<std::uint16_t>(value.get<float>()) % 96U;
-                auto &ent = id(${name});
-                const_cast<uint8_t &>(ent.hour) = blocks / 4U;
-                const_cast<uint8_t &>(ent.minute) = (blocks % 4U) * 15U;
-                const_cast<uint8_t &>(ent.second) = 0;
-                ent.publish_state();
+                auto *ent = id(${name});
+                const_cast<uint8_t &>(ent->hour) = blocks / 4U;
+                const_cast<uint8_t &>(ent->minute) = (blocks % 4U) * 15U;
+                const_cast<uint8_t &>(ent->second) = 0;
+                ent->publish_state();
             });
 
             #if defined(ANALYTICS)
